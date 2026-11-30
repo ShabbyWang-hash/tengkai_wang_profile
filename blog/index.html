@@ -1,0 +1,21 @@
+---
+layout: default
+title: Blog
+nav: blog
+description: Posts by Tengkai Wang on 3D vision, research and other things.
+---
+<h1 class="page-title">Blog</h1>
+
+{% if site.posts.size == 0 %}
+<p class="muted">No posts yet.</p>
+{% else %}
+<ul class="post-list">
+  {% for post in site.posts %}
+  <li>
+    <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+    {% if post.description %}<p class="post-excerpt">{{ post.description }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}

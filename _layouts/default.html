@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} - {% endif %}Tengkai Wang</title>
+  <meta name="description" content="{{ page.description | default: page.excerpt | default: 'Blog of Tengkai Wang' | strip_html | strip_newlines | truncate: 160 }}">
+  <meta name="author" content="Tengkai Wang">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="Tengkai Wang">
+  <meta property="og:title" content="{{ page.title | default: 'Tengkai Wang' }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v=15">
+  {% if page.math %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.querySelector('.post-body'), {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}]})"></script>
+  {% endif %}
+</head>
+<body>
+  {% include nav.html %}
+  <main class="wrap wrap-narrow">
+    {{ content }}
+    <footer>
+      <p>&copy; {{ site.time | date: '%Y' }} Tengkai Wang</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<header class="topbar">
+  <nav class="topbar-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">Tengkai Wang</a>
+    <div class="nav-links">
+      <a href="{{ '/' | relative_url }}"{% if page.nav == 'home' %} class="active"{% endif %}>Home</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.nav == 'blog' or page.layout == 'post' %} class="active"{% endif %}>Blog</a>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,15 @@
+title: Tengkai Wang
+url: https://shabbywang-hash.github.io
+baseurl: /tengkai_wang_profile
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+highlighter: rouge
+
+# Blog posts live in _posts/ and are served at /blog/<file-name>/
+permalink: /blog/:title/
+
+exclude:
+  - README.md

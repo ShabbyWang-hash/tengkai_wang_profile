@@ -59,23 +59,23 @@ body {
   padding-right: 40px;
 }
 
-/* Wallpaper sits behind the avatar only */
+/* Nixie-tube strip above the avatar; the avatar overlaps its lower edge,
+   just below the glowing digits */
 .photo-bg {
-  padding: 32px 0;
-  margin-bottom: 20px;
+  height: 140px;
   border-radius: 12px;
-  background: #111 url("assets/wallpaper-nzpoxo.jpg") center / cover no-repeat;
+  background: #000 url("assets/wallpaper-nzpoxo.jpg") center / cover no-repeat;
 }
 
 .photo {
-  width: 140px;
-  height: 140px;
-  margin: 0 auto;
+  width: 112px;
+  height: 112px;
+  margin: -40px auto 16px;
   border-radius: 50%;
   overflow: hidden;
   position: relative;
-  border: 3px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  border: 4px solid var(--bg);
+  background: var(--bg);
 }
 
 .photo img {
@@ -106,15 +106,6 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-}
-
-/* Small Steins;Gate signature under the buttons */
-.sig {
-  display: block;
-  width: 150px;
-  height: auto;
-  margin: 28px auto 0;
-  opacity: 0.85;
 }
 
 .btn {

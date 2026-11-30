@@ -144,49 +144,74 @@ section p + p {
   margin-top: 14px;
 }
 
-/* Education: school on the left, city on the right, degree underneath */
-.edu {
+/* Education and Experience: title + dates on top, details + city below */
+.cv {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.edu li {
+.cv li {
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
 }
 
-.edu li:first-child {
+.cv li:first-child {
   padding-top: 0;
 }
 
-.edu li:last-child {
+.cv li:last-child {
   border-bottom: none;
 }
 
-.edu-main,
-.edu-sub {
+.cv-main,
+.cv-sub {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
 }
 
-.edu-school {
+.cv-title {
   font-weight: 600;
 }
 
-.edu-years {
+.cv-years {
   color: var(--muted);
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.edu-place,
-.edu-degree {
+.cv-sub {
+  margin-top: 2px;
   color: var(--muted);
   font-size: 0.92rem;
+}
+
+/* Research interests as quiet pills */
+.tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags li {
+  background: var(--tag-bg);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
+
+.skills {
+  color: var(--muted);
+}
+
+strong {
+  font-weight: 600;
 }
 
 .name-cn {

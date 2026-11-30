@@ -438,6 +438,20 @@ h2 {
   letter-spacing: 0;
 }
 
+/* Small themed creature before each section heading */
+h2,
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.h-icon {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
 p { margin: 0; }
 
 a {

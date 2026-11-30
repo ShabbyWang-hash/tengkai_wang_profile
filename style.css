@@ -47,18 +47,6 @@ body {
   padding: 72px 24px 48px;
 }
 
-/* Banner: the Steins;Gate wallpaper, shown at full height so the text stays whole */
-.banner {
-  height: 260px;
-  border-radius: 12px;
-  margin-bottom: 48px;
-  background-color: #161616;
-  background-image: url("assets/wallpaper-95zkpx.png");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: auto 100%;
-}
-
 /* Two columns: sidebar (identity) | content (sections) */
 .layout {
   display: grid;
@@ -109,6 +97,15 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
+}
+
+/* Small Steins;Gate signature under the buttons */
+.sig {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin: 28px auto 0;
+  opacity: 0.85;
 }
 
 .btn {

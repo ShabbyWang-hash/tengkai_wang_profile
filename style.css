@@ -50,14 +50,53 @@ body {
 /* Two columns: sidebar (identity) | content (sections) */
 .layout {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 260px 1fr;
   gap: 0;
   align-items: start;
 }
 
+/* Identity card: the original street image as its background */
 .sidebar {
+  position: relative;
   text-align: center;
-  padding-right: 40px;
+  padding: 28px 24px 24px;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #2c3a36;
+  background-image: url("assets/banner.webp");
+  background-size: cover;
+  background-position: center 30%;
+  color: #fff;
+}
+
+.sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 20, 18, 0.35) 0%, rgba(20, 20, 18, 0.78) 100%);
+}
+
+.sidebar > * {
+  position: relative;
+}
+
+.sidebar h1,
+.sidebar .role {
+  color: #fff;
+}
+
+.sidebar .role {
+  opacity: 0.85;
+}
+
+.sidebar .btn {
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+
+.sidebar .btn:hover {
+  border-color: #fff;
+  color: #fff;
 }
 
 .photo {
@@ -185,10 +224,7 @@ footer {
   .wrap { padding: 48px 20px 40px; }
   .layout { grid-template-columns: 1fr; }
   .sidebar {
-    padding-right: 0;
-    padding-bottom: 32px;
     margin-bottom: 32px;
-    border-bottom: 1px solid var(--line);
   }
   .content {
     border-left: none;

@@ -49,14 +49,17 @@ body {
 /* Two columns: sidebar (identity) | content (sections) */
 .layout {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 280px 1fr;
   gap: 0;
   align-items: start;
 }
 
+/* On desktop the identity column stays in view while the content scrolls */
 .sidebar {
   text-align: center;
-  padding-right: 40px;
+  padding-right: 44px;
+  position: sticky;
+  top: 48px;
 }
 
 /* Nixie-tube strip above the avatar; the avatar overlaps its lower edge,
@@ -96,9 +99,10 @@ body {
 }
 
 .role {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   color: var(--muted);
   font-size: 0.9rem;
+  line-height: 1.5;
 }
 
 .buttons {
@@ -127,12 +131,54 @@ body {
 /* Content column with a thin divider on its left */
 .content {
   border-left: 1px solid var(--line);
-  padding-left: 40px;
+  padding-left: 48px;
   min-height: 100%;
+  max-width: 620px;
 }
 
 section {
-  margin-bottom: 36px;
+  margin-bottom: 44px;
+}
+
+section p + p {
+  margin-top: 14px;
+}
+
+/* Education: school on the left, city on the right, degree underneath */
+.edu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.edu li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.edu li:first-child {
+  padding-top: 0;
+}
+
+.edu li:last-child {
+  border-bottom: none;
+}
+
+.edu-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.edu-school {
+  font-weight: 600;
+}
+
+.edu-place,
+.edu-degree {
+  color: var(--muted);
+  font-size: 0.92rem;
 }
 
 section:first-child h2 {
@@ -148,22 +194,6 @@ h2 {
 }
 
 p { margin: 0; }
-
-.tags {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tags li {
-  background: var(--tag-bg);
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 0.9rem;
-}
 
 a {
   color: var(--accent);
@@ -185,6 +215,7 @@ footer {
   .wrap { padding: 48px 20px 40px; }
   .layout { grid-template-columns: 1fr; }
   .sidebar {
+    position: static;
     padding-right: 0;
     padding-bottom: 32px;
     margin-bottom: 32px;

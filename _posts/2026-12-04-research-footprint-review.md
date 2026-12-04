@@ -85,3 +85,25 @@ I also read at least one paper closely every day, without AI tools. AI can do th
 ## More to Continue
 
 ...
+
+## Useful References
+
+
+### Reading
+
+* [How to read an article and make it actually useful](https://mathoverflow.net/questions/423323/how-to-read-an-article-and-make-it-actually-useful) (MathOverflow)
+
+### Writing
+
+* [Write the Paper First](https://www.cs.jhu.edu/~jason/advice/write-the-paper-first.html) (Jason Eisner)
+* [Writing a Good Scientific Paper](https://perceivingsystems.blog/en/post/writing-a-good-scientific-paper) (Michael Black)
+* [How to Give a Great Research Talk](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/07/How-to-give-a-great-research-talk.pdf) (Simon Peyton Jones)
+
+### Implementation
+
+* [A Recipe for Training Neural Networks](https://karpathy.github.io/2019/04/25/recipe) (Andrej Karpathy)
+
+### General
+
+* [learning_research](https://github.com/pengsida/learning_research) (Sida Peng)
+* [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (Rich Sutton)

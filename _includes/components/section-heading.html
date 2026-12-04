@@ -1,6 +1,6 @@
 {%- comment -%}
   Section heading with a themed creature icon.
-  Params: text (required), icon (about | research | education | skills | blog), level (default 2)
+  Params: text (required), icon (about | research | publications | education | skills | blog), level (default 2)
 {%- endcomment -%}
 {%- assign lvl = include.level | default: 2 -%}
 <h{{ lvl }}{% if lvl == 1 %} class="page-title"{% endif %}>

@@ -1,0 +1,18 @@
+{%- comment -%}
+  One publication: venue badge, title, authors (your name in bold), link buttons.
+  Wrap several in <ul class="pubs">.
+  Params: title, authors, venue, note (e.g. "Poster"), paper, pdf, code, project, poster (URLs; any can be left out)
+{%- endcomment -%}
+{%- assign authors = include.authors | replace: 'Tengkai Wang', '<strong class="me">Tengkai Wang</strong>' -%}
+<li class="pub">
+  <p class="pub-venue"><span class="pub-badge">{{ include.venue }}</span>{% if include.note %}<span class="pub-note">{{ include.note }}</span>{% endif %}</p>
+  <p class="pub-title">{% if include.paper %}<a href="{{ include.paper }}" target="_blank" rel="noopener">{{ include.title }}</a>{% else %}{{ include.title }}{% endif %}</p>
+  <p class="pub-authors">{{ authors }}</p>
+  <div class="pub-links">
+    {%- if include.paper %}<a class="btn btn-sm" href="{{ include.paper }}" target="_blank" rel="noopener">arXiv</a>{% endif -%}
+    {%- if include.pdf %}<a class="btn btn-sm" href="{{ include.pdf }}" target="_blank" rel="noopener">PDF</a>{% endif -%}
+    {%- if include.code %}<a class="btn btn-sm" href="{{ include.code }}" target="_blank" rel="noopener">Code</a>{% endif -%}
+    {%- if include.project %}<a class="btn btn-sm" href="{{ include.project }}" target="_blank" rel="noopener">Project</a>{% endif -%}
+    {%- if include.poster %}<a class="btn btn-sm" href="{{ include.poster }}" target="_blank" rel="noopener">{{ include.venue | split: ' ' | first }} page</a>{% endif -%}
+  </div>
+</li>

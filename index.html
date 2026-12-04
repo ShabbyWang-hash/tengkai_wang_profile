@@ -55,7 +55,7 @@ nav: home
   <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/favicon-64.png' | relative_url }}?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/favicon-32.png' | relative_url }}?v=3">
   <link rel="apple-touch-icon" href="{{ '/assets/favicon-180.png' | relative_url }}?v=3">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
   {% include nav.html %}
@@ -108,6 +108,19 @@ nav: home
           <ul class="cv">
             {% include components/cv-item.html title="The University of Western Australia" years="Mar 2026 – present" detail="PhD in Computer Science" place="Perth" %}
             {% include components/cv-item.html title="The Australian National University" years="Jul 2023 – Dec 2025" detail="Master of Computing · High Distinction" place="Canberra" %}
+          </ul>
+        </section>
+
+        <section id="publications">
+          {% include components/section-heading.html icon="publications" text="Selected Publications" %}
+          <ul class="pubs">
+            {% include components/pub-item.html
+              title="NoiseSDF2NoiseSDF: Learning Clean Neural Fields from Noisy Supervision"
+              authors="Tengkai Wang, Weihao Li, Ruikai Cui, Shi Qiu, Nick Barnes"
+              venue="ICML 2026"
+              paper="https://arxiv.org/abs/2507.13595"
+              pdf="https://arxiv.org/pdf/2507.13595"
+              poster="https://icml.cc/virtual/2026/poster/63881" %}
           </ul>
         </section>
 

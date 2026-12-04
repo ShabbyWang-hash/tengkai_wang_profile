@@ -15,7 +15,7 @@ description: Reusable UI components of this site, with live examples and usage.
 <section class="cmp" id="section-heading">
   <h2>Section heading</h2>
   <p class="cmp-file">_includes/components/section-heading.html</p>
-  <p class="cmp-desc">Heading with a themed creature on the left. Icons: about, research, education, skills, blog. <code>level=1</code> gives a page title.</p>
+  <p class="cmp-desc">Heading with a themed creature on the left. Icons: about, research, publications, education, skills, blog. <code>level=1</code> gives a page title.</p>
   <div class="cmp-demo">
     {% include components/section-heading.html icon="research" text="Research Interests" %}
   </div>
@@ -76,6 +76,29 @@ description: Reusable UI components of this site, with live examples and usage.
 {% endfor %}{% endraw %}</pre>
 </section>
 
+<section class="cmp" id="pub-item">
+  <h2>Publication</h2>
+  <p class="cmp-file">_includes/components/pub-item.html</p>
+  <p class="cmp-desc">One paper: venue badge, title (links to the paper), authors with your name in bold, and small link buttons. Every link is optional: paper, pdf, code, project, poster. <code>note</code> adds grey text after the badge, such as "Oral". Put several inside <code>&lt;ul class="pubs"&gt;</code>.</p>
+  <div class="cmp-demo">
+    <ul class="pubs">
+      {% include components/pub-item.html title="NoiseSDF2NoiseSDF: Learning Clean Neural Fields from Noisy Supervision" authors="Tengkai Wang, Weihao Li, Ruikai Cui, Shi Qiu, Nick Barnes" venue="ICML 2026" paper="https://arxiv.org/abs/2507.13595" pdf="https://arxiv.org/pdf/2507.13595" poster="https://icml.cc/virtual/2026/poster/63881" %}
+    </ul>
+  </div>
+<pre class="cmp-code">{% raw %}<ul class="pubs">
+  {% include components/pub-item.html
+    title="Paper title"
+    authors="Tengkai Wang, Co-author One, Co-author Two"
+    venue="ICML 2026"
+    note="Oral"
+    paper="https://arxiv.org/abs/xxxx.xxxxx"
+    pdf="https://arxiv.org/pdf/xxxx.xxxxx"
+    code="https://github.com/..."
+    project="https://..."
+    poster="https://icml.cc/virtual/2026/poster/..." %}
+</ul>{% endraw %}</pre>
+</section>
+
 <section class="cmp" id="callout">
   <h2>Callout</h2>
   <p class="cmp-file">_includes/components/callout.html</p>
@@ -105,6 +128,7 @@ description: Reusable UI components of this site, with live examples and usage.
 <section class="cmp" id="changelog">
   <h2>Changelog</h2>
   <ul class="cmp-log">
+    <li>Dec 4, 2026: added Publication (pub-item) and the small button style (btn-sm), used by Selected Publications on the homepage; added the publications icon.</li>
     <li>Dec 4, 2026: catalog created. Section heading, tags, CV entry, button and post card were taken out of the homepage and blog. Callout and figure were added for posts.</li>
   </ul>
 </section>

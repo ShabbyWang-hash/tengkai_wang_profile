@@ -2,12 +2,14 @@
   One publication: venue badge, title, authors (your name in bold), link buttons.
   Wrap several in <ul class="pubs">.
   Params: title, authors, venue, note (e.g. "Poster"), paper, pdf, code, project, poster (URLs; any can be left out)
+  Put * right after a name to mark equal contribution; an "* Equal contribution" line is then added.
 {%- endcomment -%}
-{%- assign authors = include.authors | replace: 'Tengkai Wang', '<strong class="me">Tengkai Wang</strong>' -%}
+{%- assign authors = include.authors | replace: 'Tengkai Wang', '<strong class="me">Tengkai Wang</strong>' | replace: '*', '<sup class="pub-eq">*</sup>' -%}
 <li class="pub">
   <p class="pub-venue"><span class="pub-badge">{{ include.venue }}</span>{% if include.note %}<span class="pub-note">{{ include.note }}</span>{% endif %}</p>
   <p class="pub-title">{% if include.paper %}<a href="{{ include.paper }}" target="_blank" rel="noopener">{{ include.title }}</a>{% else %}{{ include.title }}{% endif %}</p>
   <p class="pub-authors">{{ authors }}</p>
+  {% if include.authors contains '*' %}<p class="pub-eq-note">* Equal contribution</p>{% endif %}
   <div class="pub-links">
     {%- if include.paper %}<a class="btn btn-sm" href="{{ include.paper }}" target="_blank" rel="noopener">arXiv</a>{% endif -%}
     {%- if include.pdf %}<a class="btn btn-sm" href="{{ include.pdf }}" target="_blank" rel="noopener">PDF</a>{% endif -%}

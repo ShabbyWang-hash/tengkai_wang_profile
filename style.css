@@ -227,6 +227,17 @@ body {
   font-weight: 600;
 }
 
+.pub-eq {
+  font-size: 0.75em;
+  margin-left: 1px;
+}
+
+.pub-eq-note {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
 .pub-links {
   display: flex;
   flex-wrap: wrap;

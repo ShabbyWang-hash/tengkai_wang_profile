@@ -1,0 +1,14 @@
+{%- comment -%}
+  One entry of an Education / Experience list. Wrap several in <ul class="cv">.
+  Params: title, years, detail, place
+{%- endcomment -%}
+<li>
+  <div class="cv-main">
+    <span class="cv-title">{{ include.title }}</span>
+    <span class="cv-years">{{ include.years }}</span>
+  </div>
+  <div class="cv-sub">
+    <span>{{ include.detail }}</span>
+    <span>{{ include.place }}</span>
+  </div>
+</li>

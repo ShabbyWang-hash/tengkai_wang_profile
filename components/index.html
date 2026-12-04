@@ -1,0 +1,110 @@
+---
+layout: default
+title: Components
+noindex: true
+description: Reusable UI components of this site, with live examples and usage.
+---
+{% include components/section-heading.html level=1 text="Components" %}
+
+<p class="cmp-intro">
+  Reusable pieces of this site, each shown live with the line that produces it.
+  They live in <code>_includes/components/</code>; their styles are in <code>style.css</code>.
+  This page is not linked from the menu and is hidden from search engines.
+</p>
+
+<section class="cmp" id="section-heading">
+  <h2>Section heading</h2>
+  <p class="cmp-file">_includes/components/section-heading.html</p>
+  <p class="cmp-desc">Heading with a themed creature on the left. Icons: about, research, education, skills, blog. <code>level=1</code> gives a page title.</p>
+  <div class="cmp-demo">
+    {% include components/section-heading.html icon="research" text="Research Interests" %}
+  </div>
+<pre class="cmp-code">{% raw %}{% include components/section-heading.html icon="research" text="Research Interests" %}{% endraw %}</pre>
+</section>
+
+<section class="cmp" id="tags">
+  <h2>Tags</h2>
+  <p class="cmp-file">_includes/components/tags.html</p>
+  <p class="cmp-desc">Pill tags from a comma-separated list or an array. <code>size="sm"</code> is the smaller style used on cards.</p>
+  <div class="cmp-demo">
+    {% include components/tags.html items="3D Reconstruction, Neural Rendering, Deep Learning" %}
+    <div style="height:12px"></div>
+    {% include components/tags.html items="research, phd" size="sm" %}
+  </div>
+<pre class="cmp-code">{% raw %}{% include components/tags.html items="3D Reconstruction, Neural Rendering, Deep Learning" %}
+{% include components/tags.html items="research, phd" size="sm" %}{% endraw %}</pre>
+</section>
+
+<section class="cmp" id="cv-item">
+  <h2>CV entry</h2>
+  <p class="cmp-file">_includes/components/cv-item.html</p>
+  <p class="cmp-desc">One row of Education or Experience: title and dates on top, details and place below. Put several inside <code>&lt;ul class="cv"&gt;</code>.</p>
+  <div class="cmp-demo">
+    <ul class="cv">
+      {% include components/cv-item.html title="The University of Western Australia" years="Mar 2026 – present" detail="PhD in Computer Science" place="Perth" %}
+    </ul>
+  </div>
+<pre class="cmp-code">{% raw %}<ul class="cv">
+  {% include components/cv-item.html title="The University of Western Australia" years="Mar 2026 – present" detail="PhD in Computer Science" place="Perth" %}
+</ul>{% endraw %}</pre>
+</section>
+
+<section class="cmp" id="button">
+  <h2>Button</h2>
+  <p class="cmp-file">_includes/components/button.html</p>
+  <p class="cmp-desc">Outlined link button that turns green on hover. <code>external=true</code> opens a new tab. Group them in <code>&lt;div class="buttons"&gt;</code>.</p>
+  <div class="cmp-demo">
+    <div class="buttons" style="justify-content:flex-start">
+      {% include components/button.html href="https://github.com/ShabbyWang-hash" label="GitHub" external=true %}
+      {% include components/button.html href="#button" label="Email" %}
+    </div>
+  </div>
+<pre class="cmp-code">{% raw %}<div class="buttons">
+  {% include components/button.html href="https://github.com/ShabbyWang-hash" label="GitHub" external=true %}
+</div>{% endraw %}</pre>
+</section>
+
+<section class="cmp" id="post-card">
+  <h2>Post card</h2>
+  <p class="cmp-file">_includes/components/post-card.html</p>
+  <p class="cmp-desc">A blog post as one clickable card: date and reading time, title, summary, tags. Reading time is counted at 200 words a minute.</p>
+  <div class="cmp-demo">
+    {% if site.posts.size > 0 %}{% include components/post-card.html post=site.posts.first %}{% else %}<p class="muted">Shows up once there is a post.</p>{% endif %}
+  </div>
+<pre class="cmp-code">{% raw %}{% for post in site.posts %}
+  {% include components/post-card.html post=post %}
+{% endfor %}{% endraw %}</pre>
+</section>
+
+<section class="cmp" id="callout">
+  <h2>Callout</h2>
+  <p class="cmp-file">_includes/components/callout.html</p>
+  <p class="cmp-desc">Highlighted box for a key point in a post. Types: note (green), tip (amber), warning (orange). The text can use Markdown.</p>
+  <div class="cmp-demo">
+    {% include components/callout.html title="Write first" text="Start the paper document on **day one**, even if it is empty." %}
+    <div style="height:12px"></div>
+    {% include components/callout.html type="tip" title="Tip" text="Draw the tables before running the experiments." %}
+    <div style="height:12px"></div>
+    {% include components/callout.html type="warning" text="Do not skip reading papers yourself." %}
+  </div>
+<pre class="cmp-code">{% raw %}{% include components/callout.html title="Write first" text="Start the paper document on **day one**." %}
+{% include components/callout.html type="tip" title="Tip" text="Draw the tables first." %}
+{% include components/callout.html type="warning" text="Do not skip reading papers yourself." %}{% endraw %}</pre>
+</section>
+
+<section class="cmp" id="figure">
+  <h2>Figure</h2>
+  <p class="cmp-file">_includes/components/figure.html</p>
+  <p class="cmp-desc">Centered image with a caption. Put images in <code>assets/blog/</code>. <code>width</code> is optional.</p>
+  <div class="cmp-demo">
+    {% include components/figure.html src="/assets/nailong/research.png" width="96px" caption="Figure 1. The caption can use *Markdown*." %}
+  </div>
+<pre class="cmp-code">{% raw %}{% include components/figure.html src="/assets/blog/pipeline.png" width="80%" caption="Figure 1. Overview of the pipeline." %}{% endraw %}</pre>
+</section>
+
+<section class="cmp" id="changelog">
+  <h2>Changelog</h2>
+  <ul class="cmp-log">
+    <li>Dec 4, 2026: catalog created. Section heading, tags, CV entry, button and post card were taken out of the homepage and blog. Callout and figure were added for posts.</li>
+  </ul>
+</section>

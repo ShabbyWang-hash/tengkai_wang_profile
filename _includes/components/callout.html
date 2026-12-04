@@ -1,0 +1,9 @@
+{%- comment -%}
+  Highlighted box for a key point inside a post. Text is Markdown.
+  Params: text (required), title, type (note | tip | warning; default note)
+{%- endcomment -%}
+{%- assign kind = include.type | default: 'note' -%}
+<div class="callout callout-{{ kind }}">
+  {% if include.title %}<p class="callout-title">{{ include.title }}</p>{% endif %}
+  <div class="callout-body">{{ include.text | markdownify }}</div>
+</div>

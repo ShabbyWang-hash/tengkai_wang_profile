@@ -1,0 +1,5 @@
+{%- comment -%}
+  Outlined link button. Wrap several in <div class="buttons">.
+  Params: href, label, external (true opens a new tab)
+{%- endcomment -%}
+<a class="btn" href="{{ include.href }}"{% if include.external %} target="_blank" rel="noopener"{% endif %}>{{ include.label }}</a>

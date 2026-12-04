@@ -1,0 +1,8 @@
+{%- comment -%}
+  Image with a caption. src is relative to the site root, e.g. /assets/blog/pipeline.png
+  Params: src (required), caption, alt, width (CSS width, e.g. 80%)
+{%- endcomment -%}
+<figure class="fig">
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt | default: include.caption }}"{% if include.width %} style="width: {{ include.width }}"{% endif %}>
+  {% if include.caption %}<figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' }}</figcaption>{% endif %}
+</figure>

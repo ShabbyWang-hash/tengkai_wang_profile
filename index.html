@@ -55,7 +55,7 @@ nav: home
   <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/favicon-64.png' | relative_url }}?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/favicon-32.png' | relative_url }}?v=3">
   <link rel="apple-touch-icon" href="{{ '/assets/favicon-180.png' | relative_url }}?v=3">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   {% include nav.html %}
@@ -70,15 +70,15 @@ nav: home
         <p class="name-cn" lang="zh">王藤恺</p>
         <p class="role">PhD Candidate in Computer Science<br>The University of Western Australia</p>
         <div class="buttons">
-          <a class="btn" href="https://github.com/ShabbyWang-hash" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/tengkaiwang/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="mailto:tengkai.wang@research.uwa.edu.au">Email</a>
+          {% include components/button.html href="https://github.com/ShabbyWang-hash" label="GitHub" external=true %}
+          {% include components/button.html href="https://www.linkedin.com/in/tengkaiwang/" label="LinkedIn" external=true %}
+          {% include components/button.html href="mailto:tengkai.wang@research.uwa.edu.au" label="Email" %}
         </div>
       </aside>
 
       <div class="content">
         <section id="about">
-          <h2><img class="h-icon" src="assets/nailong/about.png" alt="">About Me</h2>
+          {% include components/section-heading.html icon="about" text="About Me" %}
           <p>
             Hi, I am Tengkai Wang (王藤恺), a PhD candidate in Computer Science at
             The University of Western Australia (UWA), advised by
@@ -99,44 +99,20 @@ nav: home
         </section>
 
         <section id="interests">
-          <h2><img class="h-icon" src="assets/nailong/research.png" alt="">Research Interests</h2>
-          <ul class="tags">
-            <li>3D Reconstruction</li>
-            <li>3D Generation</li>
-            <li>Neural Rendering</li>
-            <li>Computer Vision</li>
-            <li>Deep Learning</li>
-          </ul>
+          {% include components/section-heading.html icon="research" text="Research Interests" %}
+          {% include components/tags.html items="3D Reconstruction, 3D Generation, Neural Rendering, Computer Vision, Deep Learning" %}
         </section>
 
         <section id="education">
-          <h2><img class="h-icon" src="assets/nailong/education.png" alt="">Education</h2>
+          {% include components/section-heading.html icon="education" text="Education" %}
           <ul class="cv">
-            <li>
-              <div class="cv-main">
-                <span class="cv-title">The University of Western Australia</span>
-                <span class="cv-years">Mar 2026 – present</span>
-              </div>
-              <div class="cv-sub">
-                <span>PhD in Computer Science</span>
-                <span>Perth</span>
-              </div>
-            </li>
-            <li>
-              <div class="cv-main">
-                <span class="cv-title">The Australian National University</span>
-                <span class="cv-years">Jul 2023 – Dec 2025</span>
-              </div>
-              <div class="cv-sub">
-                <span>Master of Computing · High Distinction</span>
-                <span>Canberra</span>
-              </div>
-            </li>
+            {% include components/cv-item.html title="The University of Western Australia" years="Mar 2026 – present" detail="PhD in Computer Science" place="Perth" %}
+            {% include components/cv-item.html title="The Australian National University" years="Jul 2023 – Dec 2025" detail="Master of Computing · High Distinction" place="Canberra" %}
           </ul>
         </section>
 
         <section id="skills">
-          <h2><img class="h-icon" src="assets/nailong/skills.png" alt="">Skills</h2>
+          {% include components/section-heading.html icon="skills" text="Skills" %}
           <p class="skills">Python · PyTorch · Computer Vision · 3D Vision · Deep Learning</p>
         </section>
       </div>

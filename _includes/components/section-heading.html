@@ -1,0 +1,9 @@
+{%- comment -%}
+  Section heading with a themed creature icon.
+  Params: text (required), icon (about | research | education | skills | blog), level (default 2)
+{%- endcomment -%}
+{%- assign lvl = include.level | default: 2 -%}
+<h{{ lvl }}{% if lvl == 1 %} class="page-title"{% endif %}>
+  {%- if include.icon -%}<img class="h-icon" src="{{ '/assets/nailong/' | append: include.icon | append: '.png' | relative_url }}" alt="">{%- endif -%}
+  {{ include.text }}
+</h{{ lvl }}>

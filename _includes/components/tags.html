@@ -1,0 +1,8 @@
+{%- comment -%}
+  Row of quiet pill tags.
+  Params: items (comma-separated string, or an array such as post.tags), size ("sm" for the small card style)
+{%- endcomment -%}
+{%- if include.items.first -%}{%- assign list = include.items -%}{%- else -%}{%- assign list = include.items | split: ',' -%}{%- endif -%}
+<ul class="tags{% if include.size == 'sm' %} tags-sm{% endif %}">
+  {%- for t in list -%}<li>{{ t | strip }}</li>{%- endfor -%}
+</ul>

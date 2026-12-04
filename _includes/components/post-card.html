@@ -1,0 +1,18 @@
+{%- comment -%}
+  Blog post card: date and reading time, title, summary, tags, "Read".
+  Params: post (a Jekyll post object)
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- assign words = p.content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
+<a class="post-card" href="{{ p.url | relative_url }}">
+  <p class="post-card-meta">
+    <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%b %-d, %Y' }}</time> · {{ minutes }} min read
+  </p>
+  <h2 class="post-card-title">{{ p.title }}</h2>
+  {% if p.description %}<p class="post-card-excerpt">{{ p.description }}</p>{% endif %}
+  <div class="post-card-foot">
+    {% if p.tags.size > 0 %}{% include components/tags.html items=p.tags size="sm" %}{% endif %}
+    <span class="post-card-more">Read →</span>
+  </div>
+</a>

@@ -13,3 +13,4 @@ permalink: /blog/:title/
 
 exclude:
   - README.md
+  - CLAUDE.md

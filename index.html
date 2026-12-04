@@ -55,20 +55,18 @@ nav: home
   <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/favicon-64.png' | relative_url }}?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/favicon-32.png' | relative_url }}?v=3">
   <link rel="apple-touch-icon" href="{{ '/assets/favicon-180.png' | relative_url }}?v=3">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
-  {% include nav.html %}
+  {% include components/nav.html %}
   <main class="wrap">
     <div class="layout">
       <aside class="sidebar">
-        <div class="photo-bg" aria-hidden="true"></div>
-        <div class="photo">
-          <img src="assets/avatar.png" alt="Portrait of Tengkai Wang">
-        </div>
-        <h1>Tengkai Wang</h1>
-        <p class="name-cn" lang="zh">王藤恺</p>
-        <p class="role">PhD Candidate in Computer Science<br>The University of Western Australia</p>
+        {% include components/profile-card.html
+          name="Tengkai Wang"
+          name_cn="王藤恺"
+          role="PhD Candidate in Computer Science<br>The University of Western Australia"
+          avatar="/assets/avatar.png" %}
         <div class="buttons">
           {% include components/button.html href="https://github.com/ShabbyWang-hash" label="GitHub" external=true %}
           {% include components/button.html href="https://www.linkedin.com/in/tengkaiwang/" label="LinkedIn" external=true %}
@@ -126,18 +124,12 @@ nav: home
 
         <section id="skills">
           {% include components/section-heading.html icon="skills" text="Skills" %}
-          <p class="skills">Python · PyTorch · Computer Vision · 3D Vision · Deep Learning</p>
+          {% include components/dot-list.html items="Python, PyTorch, Computer Vision, 3D Vision, Deep Learning" %}
         </section>
       </div>
     </div>
 
-    <footer>
-      <p>&copy; <span id="year"></span> Tengkai Wang</p>
-    </footer>
+    {% include components/footer.html %}
   </main>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>

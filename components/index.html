@@ -12,6 +12,35 @@ description: Reusable UI components of this site, with live examples and usage.
   This page is not linked from the menu and is hidden from search engines.
 </p>
 
+<section class="cmp" id="nav">
+  <h2>Top bar</h2>
+  <p class="cmp-file">_includes/components/nav.html</p>
+  <p class="cmp-desc">Name on the left, Home and Blog on the right; the current page is underlined in green. Already on every page through the layout.</p>
+  <div class="cmp-demo" style="padding:0;overflow:hidden">
+    {% include components/nav.html %}
+  </div>
+<pre class="cmp-code">{% raw %}{% include components/nav.html %}{% endraw %}</pre>
+</section>
+
+<section class="cmp" id="profile-card">
+  <h2>Profile card</h2>
+  <p class="cmp-file">_includes/components/profile-card.html</p>
+  <p class="cmp-desc">The homepage identity block: Nixie-tube strip, round avatar overlapping it, name, Chinese name and role. <code>banner</code> swaps the strip image. Put buttons after it, inside <code>&lt;aside class="sidebar"&gt;</code>.</p>
+  <div class="cmp-demo">
+    <div class="sidebar" style="position:static;padding:0;max-width:280px;margin:0 auto">
+      {% include components/profile-card.html name="Tengkai Wang" name_cn="王藤恺" role="PhD Candidate in Computer Science<br>The University of Western Australia" avatar="/assets/avatar.png" %}
+    </div>
+  </div>
+<pre class="cmp-code">{% raw %}<aside class="sidebar">
+  {% include components/profile-card.html
+    name="Tengkai Wang"
+    name_cn="王藤恺"
+    role="PhD Candidate in Computer Science<br>The University of Western Australia"
+    avatar="/assets/avatar.png" %}
+  <div class="buttons">...</div>
+</aside>{% endraw %}</pre>
+</section>
+
 <section class="cmp" id="section-heading">
   <h2>Section heading</h2>
   <p class="cmp-file">_includes/components/section-heading.html</p>
@@ -33,6 +62,16 @@ description: Reusable UI components of this site, with live examples and usage.
   </div>
 <pre class="cmp-code">{% raw %}{% include components/tags.html items="3D Reconstruction, Neural Rendering, Deep Learning" %}
 {% include components/tags.html items="research, phd" size="sm" %}{% endraw %}</pre>
+</section>
+
+<section class="cmp" id="dot-list">
+  <h2>Dot list</h2>
+  <p class="cmp-file">_includes/components/dot-list.html</p>
+  <p class="cmp-desc">Short inline list separated by middle dots, in grey. Used for Skills.</p>
+  <div class="cmp-demo">
+    {% include components/dot-list.html items="Python, PyTorch, Computer Vision, 3D Vision, Deep Learning" %}
+  </div>
+<pre class="cmp-code">{% raw %}{% include components/dot-list.html items="Python, PyTorch, Computer Vision, 3D Vision, Deep Learning" %}{% endraw %}</pre>
 </section>
 
 <section class="cmp" id="cv-item">
@@ -125,9 +164,20 @@ description: Reusable UI components of this site, with live examples and usage.
 <pre class="cmp-code">{% raw %}{% include components/figure.html src="/assets/blog/pipeline.png" width="80%" caption="Figure 1. Overview of the pipeline." %}{% endraw %}</pre>
 </section>
 
+<section class="cmp" id="footer">
+  <h2>Footer</h2>
+  <p class="cmp-file">_includes/components/footer.html</p>
+  <p class="cmp-desc">Copyright line at the bottom of every page. The year comes from the last build.</p>
+  <div class="cmp-demo">
+    {% include components/footer.html %}
+  </div>
+<pre class="cmp-code">{% raw %}{% include components/footer.html %}{% endraw %}</pre>
+</section>
+
 <section class="cmp" id="changelog">
   <h2>Changelog</h2>
   <ul class="cmp-log">
+    <li>Dec 4, 2026: every homepage element is now a component: added Profile card, Dot list (Skills) and Footer; moved the top bar to components/nav.html.</li>
     <li>Dec 4, 2026: added Publication (pub-item) and the small button style (btn-sm), used by Selected Publications on the homepage; added the publications icon.</li>
     <li>Dec 4, 2026: catalog created. Section heading, tags, CV entry, button and post card were taken out of the homepage and blog. Callout and figure were added for posts.</li>
   </ul>

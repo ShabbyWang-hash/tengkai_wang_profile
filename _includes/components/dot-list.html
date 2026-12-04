@@ -1,0 +1,5 @@
+{%- comment -%}
+  Short inline list separated by middle dots, in muted text.
+  Params: items (comma-separated string)
+{%- endcomment -%}
+<p class="dot-list">{{ include.items | split: ',' | join: ' ·' | replace: '  ', ' ' | strip }}</p>

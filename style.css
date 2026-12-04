@@ -610,7 +610,8 @@ section p + p {
   font-size: 0.88rem;
 }
 
-.skills {
+.skills,
+.dot-list {
   color: var(--muted);
 }
 

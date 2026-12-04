@@ -1,0 +1,11 @@
+{%- comment -%}
+  Identity block: image strip with the round avatar overlapping its lower edge, name, other name, role.
+  Params: name, name_cn, role (HTML allowed, e.g. a <br>), avatar, banner (image paths from the site root)
+{%- endcomment -%}
+<div class="photo-bg" aria-hidden="true"{% if include.banner %} style="background-image: url('{{ include.banner | relative_url }}')"{% endif %}></div>
+<div class="photo">
+  <img src="{{ include.avatar | default: '/assets/avatar.png' | relative_url }}" alt="Portrait of {{ include.name }}">
+</div>
+<h1>{{ include.name }}</h1>
+{% if include.name_cn %}<p class="name-cn" lang="zh">{{ include.name_cn }}</p>{% endif %}
+{% if include.role %}<p class="role">{{ include.role }}</p>{% endif %}

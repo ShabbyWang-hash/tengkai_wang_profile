@@ -31,14 +31,14 @@ description: Reusable UI components of this site, with live examples and usage.
       {% include components/profile-card.html name="Tengkai Wang" name_cn="王藤恺" role="PhD Candidate in Computer Science<br>The University of Western Australia" avatar="/assets/avatar.png" %}
     </div>
   </div>
-<pre class="cmp-code">{% raw %}<aside class="sidebar">
+<pre class="cmp-code">{% raw %}&lt;aside class="sidebar"&gt;
   {% include components/profile-card.html
     name="Tengkai Wang"
     name_cn="王藤恺"
-    role="PhD Candidate in Computer Science<br>The University of Western Australia"
+    role="PhD Candidate in Computer Science&lt;br&gt;The University of Western Australia"
     avatar="/assets/avatar.png" %}
-  <div class="buttons">...</div>
-</aside>{% endraw %}</pre>
+  &lt;div class="buttons"&gt;...&lt;/div&gt;
+&lt;/aside&gt;{% endraw %}</pre>
 </section>
 
 <section class="cmp" id="section-heading">
@@ -83,9 +83,9 @@ description: Reusable UI components of this site, with live examples and usage.
       {% include components/cv-item.html title="The University of Western Australia" years="Mar 2026 – present" detail="PhD in Computer Science" place="Perth" %}
     </ul>
   </div>
-<pre class="cmp-code">{% raw %}<ul class="cv">
+<pre class="cmp-code">{% raw %}&lt;ul class="cv"&gt;
   {% include components/cv-item.html title="The University of Western Australia" years="Mar 2026 – present" detail="PhD in Computer Science" place="Perth" %}
-</ul>{% endraw %}</pre>
+&lt;/ul&gt;{% endraw %}</pre>
 </section>
 
 <section class="cmp" id="button">
@@ -98,9 +98,9 @@ description: Reusable UI components of this site, with live examples and usage.
       {% include components/button.html href="#button" label="Email" %}
     </div>
   </div>
-<pre class="cmp-code">{% raw %}<div class="buttons">
+<pre class="cmp-code">{% raw %}&lt;div class="buttons"&gt;
   {% include components/button.html href="https://github.com/ShabbyWang-hash" label="GitHub" external=true %}
-</div>{% endraw %}</pre>
+&lt;/div&gt;{% endraw %}</pre>
 </section>
 
 <section class="cmp" id="post-card">
@@ -124,7 +124,7 @@ description: Reusable UI components of this site, with live examples and usage.
       {% include components/pub-item.html title="NoiseSDF2NoiseSDF: Learning Clean Neural Fields from Noisy Supervision" authors="Tengkai Wang, Weihao Li, Ruikai Cui, Shi Qiu, Nick Barnes" venue="ICML 2026" paper="https://arxiv.org/abs/2507.13595" pdf="https://arxiv.org/pdf/2507.13595" poster="https://icml.cc/virtual/2026/poster/63881" %}
     </ul>
   </div>
-<pre class="cmp-code">{% raw %}<ul class="pubs">
+<pre class="cmp-code">{% raw %}&lt;ul class="pubs"&gt;
   {% include components/pub-item.html
     title="Paper title"
     authors="Tengkai Wang, Co-author One, Co-author Two"
@@ -135,7 +135,7 @@ description: Reusable UI components of this site, with live examples and usage.
     code="https://github.com/..."
     project="https://..."
     poster="https://icml.cc/virtual/2026/poster/..." %}
-</ul>{% endraw %}</pre>
+&lt;/ul&gt;{% endraw %}</pre>
 </section>
 
 <section class="cmp" id="callout">

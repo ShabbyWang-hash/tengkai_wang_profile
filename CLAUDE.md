@@ -8,7 +8,7 @@ Reusable UI lives in `_includes/components/`, one file per component, each start
 
 Whenever a UI change is made:
 - If the new or changed markup could be reused, make it (or update) a component in `_includes/components/` and use the include on the page instead of copying markup.
-- Add or update its entry in `components/index.html`: name, file path, one-line description, a live demo, and the usage line inside `{% raw %}`.
+- Add or update its entry in `components/index.html`: name, file path, one-line description, a live demo, and the usage line inside `{% raw %}`. Write `<` and `>` in that usage code as `&lt;` and `&gt;`, or the browser renders the tags instead of showing them.
 - Add one line to the Changelog section at the bottom of that page, with the date.
 
 ## Conventions

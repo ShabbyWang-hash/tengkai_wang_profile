@@ -115,6 +115,18 @@ description: Reusable UI components of this site, with live examples and usage.
 {% endfor %}{% endraw %}</pre>
 </section>
 
+<section class="cmp" id="paper-card">
+  <h2>Paper card</h2>
+  <p class="cmp-file">_includes/components/paper-card.html</p>
+  <p class="cmp-desc">A paper I have read: date, venue, title, one-line takeaway, tags and link buttons. The card opens my notes, or the paper itself when no notes are written. Entries live in _papers/.</p>
+  <div class="cmp-demo">
+    {% if site.papers.size > 0 %}{% include components/paper-card.html paper=site.papers.first %}{% endif %}
+  </div>
+<pre class="cmp-code">{% raw %}{% for p in papers %}
+  {% include components/paper-card.html paper=p %}
+{% endfor %}{% endraw %}</pre>
+</section>
+
 <section class="cmp" id="pub-item">
   <h2>Publication</h2>
   <p class="cmp-file">_includes/components/pub-item.html</p>
@@ -177,6 +189,7 @@ description: Reusable UI components of this site, with live examples and usage.
 <section class="cmp" id="changelog">
   <h2>Changelog</h2>
   <ul class="cmp-log">
+    <li>Dec 18, 2026: added Paper card and the Papers page; the top bar has a Papers link; added the papers icon and the diagram style for inline SVG figures.</li>
     <li>Dec 4, 2026: Publication entries are now cards, matching the blog post cards.</li>
     <li>Dec 4, 2026: Publication supports * for equal contribution (adds an "* Equal contribution" line).</li>
     <li>Dec 4, 2026: every homepage element is now a component: added Profile card, Dot list (Skills) and Footer; moved the top bar to components/nav.html.</li>

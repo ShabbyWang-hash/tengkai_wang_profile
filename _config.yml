@@ -11,6 +11,19 @@ highlighter: rouge
 # Blog posts live in _posts/ and are served at /blog/<file-name>/
 permalink: /blog/:title/
 
+# Papers I have read live in _papers/ and are served at /papers/<file-name>/
+collections:
+  papers:
+    output: true
+    permalink: /papers/:name/
+defaults:
+  - scope:
+      path: ""
+      type: papers
+    values:
+      layout: paper
+      nav: papers
+
 exclude:
   - README.md
   - CLAUDE.md

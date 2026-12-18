@@ -167,6 +167,50 @@ body {
   margin-top: 16px;
 }
 
+/* Paper card: a post card that also holds link buttons, so the title link
+   is stretched over the card and the buttons sit above it */
+.paper-card {
+  position: relative;
+}
+
+.paper-card .post-card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.paper-card .post-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Paper details at the top of a note */
+.paper-info {
+  margin-bottom: 36px;
+}
+
+/* Inline SVG diagram that follows the light / dark colours */
+.diagram {
+  width: 100%;
+  height: auto;
+}
+
+.diagram .d-box rect { fill: var(--card); stroke: var(--muted); stroke-width: 1.2; }
+.diagram .d-box .d-hl { fill: var(--tag-bg); stroke: var(--accent); stroke-width: 1.8; }
+.diagram .d-line { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.diagram .d-head { fill: var(--muted); stroke: none; }
+.diagram text { text-anchor: middle; fill: var(--fg); font-size: 16px; }
+.diagram .d-note text { fill: var(--muted); font-size: 14px; }
+
 /* Publications list */
 .pubs {
   list-style: none;

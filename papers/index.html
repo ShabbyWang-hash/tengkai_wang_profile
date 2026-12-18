@@ -1,0 +1,14 @@
+---
+layout: default
+title: Papers
+nav: papers
+description: Papers Tengkai Wang has read, with notes.
+---
+{% include components/section-heading.html level=1 icon="papers" text="Papers" %}
+
+{% assign papers = site.papers | sort: 'date' | reverse %}
+<ul class="post-list">
+  {% for p in papers %}
+  <li>{% include components/paper-card.html paper=p %}</li>
+  {% endfor %}
+</ul>

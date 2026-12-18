@@ -1,0 +1,23 @@
+{%- comment -%}
+  A paper I have read: date, venue, title, one-line takeaway, tags, link buttons.
+  The whole card opens the notes; with no notes written, it opens the paper itself.
+  Params: paper (an entry from site.papers)
+{%- endcomment -%}
+{%- assign p = include.paper -%}
+{%- assign notes = p.content | strip_html | strip -%}
+<article class="post-card paper-card">
+  <p class="post-card-meta">
+    <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%b %-d, %Y' }}</time>{% if p.venue %} · {{ p.venue }}{% endif %}{% if p.org %} · {{ p.org }}{% endif %}
+  </p>
+  <h2 class="post-card-title"><a href="{% if notes == '' %}{{ p.paper }}{% else %}{{ p.url | relative_url }}{% endif %}">{{ p.title }}</a></h2>
+  {% if p.description %}<p class="post-card-excerpt"{% if p.lang %} lang="{{ p.lang }}"{% endif %}>{{ p.description }}</p>{% endif %}
+  {% if p.tags.size > 0 %}<div class="post-card-foot">{% include components/tags.html items=p.tags size="sm" %}</div>{% endif %}
+  <div class="post-card-foot">
+    <div class="paper-links">
+      {%- if p.paper %}<a class="btn btn-sm" href="{{ p.paper }}" target="_blank" rel="noopener">arXiv</a>{% endif -%}
+      {%- if p.project %}<a class="btn btn-sm" href="{{ p.project }}" target="_blank" rel="noopener">Project</a>{% endif -%}
+      {%- if p.code %}<a class="btn btn-sm" href="{{ p.code }}" target="_blank" rel="noopener">Code</a>{% endif -%}
+    </div>
+    <span class="post-card-more">{% if notes == '' %}Paper{% else %}Notes{% endif %} →</span>
+  </div>
+</article>

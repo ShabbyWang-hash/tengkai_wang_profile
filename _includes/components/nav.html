@@ -1,5 +1,5 @@
 {%- comment -%}
-  Top bar: name on the left, Home / Blog on the right. The current page gets a green underline.
+  Top bar: name on the left, Home / Blog / Papers on the right. The current page gets a green underline.
   Params: none (reads page.nav and page.layout)
 {%- endcomment -%}
 <header class="topbar">
@@ -8,6 +8,7 @@
     <div class="nav-links">
       <a href="{{ '/' | relative_url }}"{% if page.nav == 'home' %} class="active"{% endif %}>Home</a>
       <a href="{{ '/blog/' | relative_url }}"{% if page.nav == 'blog' or page.layout == 'post' %} class="active"{% endif %}>Blog</a>
+      <a href="{{ '/papers/' | relative_url }}"{% if page.nav == 'papers' %} class="active"{% endif %}>Papers</a>
     </div>
   </nav>
 </header>

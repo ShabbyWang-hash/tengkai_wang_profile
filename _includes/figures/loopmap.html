@@ -1,0 +1,10 @@
+<figure class="fig">
+<svg class="diagram" viewBox="0 0 830 190" role="img" aria-label="LoopMap 的循环结构：图像特征 X 只算一次，每一轮都和上一轮的状态 Z 融合后送进同一个聚合器">
+<defs><marker id="lm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0L10 5L0 10z"/></marker></defs>
+<g class="d-box"><rect x="5" y="50" width="75" height="48" rx="9"/><rect x="115" y="50" width="90" height="48" rx="9"/><rect class="d-hl" x="240" y="50" width="100" height="48" rx="9"/><rect x="380" y="50" width="75" height="48" rx="9"/><rect x="490" y="50" width="90" height="48" rx="9"/><rect class="d-hl" x="615" y="50" width="80" height="48" rx="9"/><rect x="735" y="50" width="90" height="48" rx="9"/></g>
+<g class="d-line" marker-end="url(#lm-arrow)"><path d="M80 74H113"/><path d="M205 74H238"/><path d="M340 74H378"/><path d="M455 74H488"/><path d="M580 74H613"/><path d="M695 74H733"/><path d="M655 98V150H417V100"/></g>
+<g class="d-text"><text x="42" y="80">照片</text><text x="160" y="80">编码器 E</text><text x="290" y="80">图像特征 X</text><text x="417" y="80">融合</text><text x="535" y="80">聚合器 G</text><text x="655" y="80">状态 Z</text><text x="780" y="80">预测头 H</text></g>
+<g class="d-note"><text x="290" y="36">只算一次，每轮都用</text><text x="535" y="36">每轮共享权重</text><text x="536" y="172">状态还在变：进入下一轮</text><text x="760" y="36">状态稳定后解码</text></g>
+</svg>
+<figcaption>LoopMap 的循环结构。第一轮没有上一轮的状态，聚合器直接处理 X。</figcaption>
+</figure>

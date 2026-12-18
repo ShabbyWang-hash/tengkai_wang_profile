@@ -16,4 +16,5 @@ Whenever a UI change is made:
 - Commit as `ShabbyWang-hash <ShabbyWang-hash@users.noreply.github.com>`. Stage files by name, never `git add -A`: the owner keeps unfinished drafts in `_posts/` that must not be pushed.
 - Bump the `?v=N` on `style.css` in both `index.html` and `_layouts/default.html` when the CSS changes.
 - Posts: `_posts/YYYY-MM-DD-slug.md` with front matter `title`, `description`, `tags`, optional `math: true`. Never edit the text of a post unless asked.
+- Papers read: `_papers/slug.md` (served at `/papers/slug/`) with front matter `title` (the paper's title), `description` (one-line takeaway), `date` (shown on the card), `authors`, `venue`, `org`, `paper`, `project`, `code`, `tags`, optional `heading` (title of the notes), `lang`, `math`. Leave the body empty for a paper without notes. Math is written as `$$...$$`, inline and display.
 - Desktop is the primary target; check the live site at 1280px after each push.

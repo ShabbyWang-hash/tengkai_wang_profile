@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-head">
+    <h1>{{ page.heading | default: page.title }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %-d, %Y' }}</time>
+      {% if page.tags.size > 0 %} · {{ page.tags | join: ' · ' }}{% endif %}
+    </p>
+    <ul class="pubs paper-info">
+      {% include components/pub-item.html title=page.title authors=page.authors venue=page.venue note=page.org paper=page.paper project=page.project code=page.code %}
+    </ul>
+  </header>
+  <div class="post-body">
+    {{ content }}
+  </div>
+  <p class="post-back"><a href="{{ '/papers/' | relative_url }}">← All papers</a></p>
+</article>

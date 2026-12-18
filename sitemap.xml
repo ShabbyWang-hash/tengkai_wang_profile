@@ -11,6 +11,16 @@ layout: null
     <loc>{{ '/blog/' | absolute_url }}</loc>
     <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
   </url>
+  <url>
+    <loc>{{ '/papers/' | absolute_url }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+  </url>
+  {% for p in site.papers %}
+  <url>
+    <loc>{{ p.url | absolute_url }}</loc>
+    <lastmod>{{ p.date | date_to_xmlschema }}</lastmod>
+  </url>
+  {% endfor %}
   {% for post in site.posts %}
   <url>
     <loc>{{ post.url | absolute_url }}</loc>
